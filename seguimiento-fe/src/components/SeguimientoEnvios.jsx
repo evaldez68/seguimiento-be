@@ -9,8 +9,7 @@ import {
 
 
 function SeguimientoEnvios() {
-//  const [correlativo, setCorrelativo] = useState("");
-  const [maestro, setMaestro] = useState(null);
+  const [correlativo, setCorrelativo] = useState("");
   const [documentos, setDocumentos] = useState([]);
   const [recibidos, setRecibidos] = useState([]);
   const [rechazados, setRechazados] = useState([]);
@@ -66,7 +65,7 @@ function SeguimientoEnvios() {
   cargarProgramas();
   }, []);
 
-  // Buscar correlativo
+  // Buscar envio
   const buscarEnvio = async () => {
     if (!programaSeleccionado) {mostrarMensaje("Debe seleccionar un programa ❌", "warning");
     return;
@@ -82,6 +81,8 @@ function SeguimientoEnvios() {
         setRecibidos([]);
         setRechazados([]);
         return;}
+        
+      setCorrelativo(docsData[0].correlativo);
       setDocumentos(docsData);
       setDocumentosOriginales(docsData);
       setRecibidos([]);
@@ -131,12 +132,13 @@ const grabarSeguimiento = async () => {
     const payload = documentos
       .filter((doc) => recibidos.includes(doc.id) || rechazados.includes(doc.id))
       .map((doc) => ({
-        id_envio: maestro.id,
+        id_envio: doc.id_maestro_envio,
         id_proceso: parseInt(idProcesoSeleccionado),
         id_documento: doc.id,
         usuario: usuarioLogin.nombre,
         recibido: recibidos.includes(doc.id),
         rechazado: rechazados.includes(doc.id),
+        procesado: false,
       }));
 
     const resp = await fetch("https://seguimiento-be-production-7e17.up.railway.app/seguimiento_documentos", {
@@ -156,7 +158,6 @@ const grabarSeguimiento = async () => {
 
     // Resetear formulario
     setCorrelativo("");
-    setMaestro(null);
     setDocumentos([]);
     setRecibidos([]);
     setRechazados([]);
@@ -170,7 +171,7 @@ const grabarSeguimiento = async () => {
   return (
     <div style={{ padding: "20px" }}>
       <Grid container spacing={2} >
-        <Grid item xs={5}>
+        <Grid xs={5}>
           <Select value={programaSeleccionado} onChange={(e) => setProgramaSeleccionado(e.target.value)} displayEmpty fullWidth>
             <MenuItem value="">
                <em>-- Seleccione Programa --</em>
@@ -180,12 +181,10 @@ const grabarSeguimiento = async () => {
             ))}
           </Select>
         </Grid>
-        <Grid item xs={2}>
-          <Button variant="contained" onClick={buscarEnvio} fullWidth>
-            Buscar
-          </Button>
+        <Grid xs={2}>
+          <Button variant="contained" onClick={buscarEnvio} fullWidth>Buscar</Button>
         </Grid>
-        <Grid item xs={5}>
+        <Grid xs={5}>
           <Select
             value={idProcesoSeleccionado}
              onChange={async (e) => {
@@ -215,8 +214,9 @@ const grabarSeguimiento = async () => {
                 const idsActual = dataActual.map(x => x.id_documento);
                 // Están en el anterior pero no en el actual
                 const idsPendientes = idsAnterior.filter(id => !idsActual.includes(id));
-                const docsFiltrados = documentosOriginales.filter(doc => idsPendientes.includes(doc.id));
+                const docsFiltrados = documentosOriginales.filter(doc => idsPendientes.includes(doc.id) && doc.proceso === procesoAnterior.id);
                 setDocumentos(docsFiltrados);
+
                 } catch (err) {
                   console.error(err);
                   mostrarMensaje("Error al filtrar documentos ❌", "error");
@@ -237,18 +237,6 @@ const grabarSeguimiento = async () => {
         </Grid>
       </Grid>
 
-      {maestro && (
-        <Paper sx={{ padding: 2, marginBottom: 2 }}>
-          <h3>Datos del Envío</h3>
-          <p><strong>Usuario:</strong> {usuarioLogin.nombre}</p>
-          <p><strong>Correlativo:</strong> {maestro.correlativo}</p>
-          <p><strong>Tipo de Entrega:</strong> {maestro.tipo_entrega}</p>
-          <p><strong>No. de Guía:</strong> {maestro.no_guia}</p>
-          <p><strong>Empresa Courier:</strong> {maestro.empresa_courier}</p>
-          <p><strong>Fecha del Envío:</strong> {formatearFecha(maestro.fecha)} - {maestro.hora}</p>
-        </Paper>
-      )}
-
       {documentos.length > 0 && (
           <Paper className="guatemala-card" sx={{ p: 3, mt: 2 }}>        
           <Box sx={{mb: 3,pb: 2,borderBottom: "2px solid var(--guatemala-azul)"}}>
@@ -263,6 +251,7 @@ const grabarSeguimiento = async () => {
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Tipo de Documento</TableCell>
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Número de Documento</TableCell>
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Origen</TableCell>
+                <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Proceso</TableCell>
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Fecha</TableCell>
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Hora</TableCell>
                 <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Recibido</TableCell>
@@ -271,10 +260,11 @@ const grabarSeguimiento = async () => {
             </TableHead>
             <TableBody sx={{"& td":{fontSize:"16px", fontWeight: 600}}}>
               {documentos.map((doc, index) => (
-              <TableRow key={doc.id} sx={{backgroundColor:index % 2 === 0 ? "#FFFFFF" : "#F8FAFC","&:hover": {backgroundColor: "#E8F1FF"}}}>
+              <TableRow key={`${doc.id}-${doc.proceso}`} sx={{backgroundColor:index % 2 === 0 ? "#FFFFFF" : "#F8FAFC","&:hover": {backgroundColor: "#E8F1FF"}}}>
                   <TableCell>{doc.tipo_documento}</TableCell>
                   <TableCell>{doc.numero_documento}</TableCell>
                   <TableCell>{doc.departamento_origen}</TableCell>
+                  <TableCell>{doc.nombre_proceso}</TableCell>
                   <TableCell align="center">{doc.fecha_proceso}</TableCell>
                   <TableCell align="center">{doc.hora_proceso}</TableCell>
                   <TableCell align="center"><Checkbox checked={recibidos.includes(doc.id)} onChange={() => toggleRecibido(doc.id)}/></TableCell>

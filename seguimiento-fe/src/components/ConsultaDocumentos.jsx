@@ -100,6 +100,9 @@ const ConsultaDocumentos = () => {
                     </Select>
                 </FormControl>)}
                </Box>)}
+      <h3 style={{ textAlign: "center", color: "#1976d2" }}>
+         Consulta de Documentos
+      </h3>
       {/* GRID de resultados */}
       <Table>
         <TableHead sx={{"& th:first-of-type": {borderTopLeftRadius: "12px"},"& th:last-of-type": {borderTopRightRadius: "12px"}, "& th":{borderRight:"1px solid #D3D3D3"}, "& th:last-child":{borderRight:"none"}}}>

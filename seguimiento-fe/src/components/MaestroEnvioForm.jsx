@@ -72,7 +72,8 @@ function MaestroEnvioForm({ onGrabar, maestroInicial }) {
       fecha: fecha.toISOString().split("T")[0],
       hora: fecha.toTimeString().split(" ")[0],
     };
-
+    
+    console.log("Payload a enviar:", payload);
     const res = await fetch("https://seguimiento-be-production-7e17.up.railway.app/maestro_envios", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -113,7 +114,7 @@ function MaestroEnvioForm({ onGrabar, maestroInicial }) {
                 <MenuItem key={c.id_courier} value={c.id_courier}>{c.nombre}</MenuItem>))}
             </Select>
           </FormControl>
-          <TextField size="small" label="No. Guia" name="no_guia" value={formData.no_guia} sx={{width:150, ml:1}} />
+          <TextField size="small" label="No. Guia" name="no_guia" value={formData.no_guia} sx={{width:150, ml:1}} onChange={handleChange} />
         </>
       )}
       <Button type="submit" variant="contained" size="large" sx={{ml:2,borderRadius:3,px:3,textTransform:"none",fontWeight:"bold"}}>Grabar</Button>

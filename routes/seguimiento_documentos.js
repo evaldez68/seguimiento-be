@@ -4,6 +4,18 @@ import supabase from '../db.js';
 
 const router = express.Router();
 
+// GET: documentos no procesados
+router.get('/sinprocesar', async (req, res) => {
+    const { data, error } = await supabase
+      .from('seguimiento_documentos')
+      .select('*')
+      .eq('procesado', false);
+    if (error) {
+      return res.status(400).json({ error: error.message });
+    }
+    res.json(data);
+});
+
 // GET: listar seguimiento con joins completos
 router.get('/', async (req, res) => {
   const { data, error } = await supabase
@@ -98,6 +110,15 @@ router.post('/', async (req, res) => {
       }
     }
 
+    // Marcar registros anteriores como procesados
+   for (const reg of registros) {
+      await supabase
+      .from('seguimiento_documentos')
+      .update({ procesado: true })
+      .eq('id_documento', reg.id_documento)
+      .eq('procesado', false);
+   }
+
     // Insertar registros
     const { data, error } = await supabase
       .from('seguimiento_documentos')
@@ -107,6 +128,27 @@ router.post('/', async (req, res) => {
     res.json(data);
   } catch (err) {
     res.status(500).json({ error: 'Error interno al grabar seguimiento' });
+  }
+});
+
+// PUT: actualizar procesado
+router.put('/procesado/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { procesado } = req.body;
+
+    const { data, error } = await supabase
+      .from('seguimiento_documentos')
+      .update({ procesado })
+      .eq('id', id)
+      .select();
+
+    if (error) throw error;
+
+    res.json(data[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: err.message });
   }
 });
 

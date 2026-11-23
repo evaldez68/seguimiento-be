@@ -124,6 +124,7 @@ function RecepcionDCO() {
             descripcion: doc.descripcion_local,
             nota_traslado: notaTraslado
           })});
+
         if (doc.accion === "R") {
           await fetch("https://seguimiento-be-production-7e17.up.railway.app/seguimiento_documentos",{
           method: "POST",
@@ -134,7 +135,9 @@ function RecepcionDCO() {
             id_documento: doc.id,
             usuario: usuarioLogin.nombre,
             recibido: true,
-            rechazado: false,},]),});    
+            rechazado: false,
+            procesado: false,
+          },]),});    
         }          
       }
       setOpenNota(false);
@@ -213,7 +216,7 @@ function RecepcionDCO() {
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Fecha</TableCell>
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Hora</TableCell>
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Origen</TableCell>
-                <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Correlativo</TableCell>
+                <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Proceso</TableCell>
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Acción</TableCell>
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Descripción</TableCell>
                 <TableCell sx={{backgroundColor:"#1976d2",color:"white",fontWeight:"bold"}} align="center">Acciones</TableCell>
@@ -221,14 +224,14 @@ function RecepcionDCO() {
             </TableHead>
             <TableBody>
               {documentos.map((doc) => (
-                <TableRow key={doc.id} hover>
+                <TableRow key={`${doc.id}-${doc.proceso}`} hover>
                   <TableCell>{doc.numero_documento}</TableCell>
                   <TableCell>{doc.tipo_documento}</TableCell>
                   <TableCell align="center"><Chip size="small" color={obtenerColorEstado(doc.estado)} label={obtenerTextoEstado(doc.estado)}/></TableCell>
                   <TableCell align="center">{doc.fecha_proceso}</TableCell>
                   <TableCell align="center">{doc.hora_proceso}</TableCell>
                   <TableCell align="center">{doc.departamento_origen}</TableCell>
-                  <TableCell align="center">{doc.correlativo}</TableCell>
+                  <TableCell align="center">{doc.nombre_proceso}</TableCell>
                   <TableCell align="center">
                     <RadioGroup row value={doc.accion} onChange={(e) => cambiarAccion(doc.id, e.target.value)}>
                       <FormControlLabel value="R" control={<Radio />} label="Recibido" />
