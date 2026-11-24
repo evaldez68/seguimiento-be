@@ -8,10 +8,10 @@ const router = express.Router();
 // Historial completo 
 router.get('/', async (req, res) => {
   const { data, error } = await supabase
-    .from('seguimiento_documentos_vw')
+    .from('vw_movimientos_documentos')
     .select('*')
-    .order('fecha', { ascending: true })
-    .order('hora', { ascending: true });
+    .order('fecha_proceso', { ascending: true })
+    .order('hora_proceso', { ascending: true });
 
   if (error) return res.status(400).json({ error });
   res.json(data);
@@ -21,11 +21,11 @@ router.get('/', async (req, res) => {
 router.get('/historial/:numero', async (req, res) => {
   const { numero } = req.params;
   const { data, error } = await supabase
-    .from('seguimiento_documentos_vw')
+    .from('vw_movimientos_documentos')
     .select('*')
     .eq('numero_documento', numero)
-    .order('fecha', { ascending: true })
-    .order('hora', { ascending: true });
+    .order('fecha_proceso', { ascending: true })
+    .order('hora_proceso', { ascending: true });
 
   if (error) return res.status(400).json({ error });
   res.json(data);

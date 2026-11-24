@@ -18,10 +18,13 @@ router.get('/', async (req, res) => {
 // GET por número de documento
 router.get('/documento/:numero', async (req, res) => {
   const { numero } = req.params;
+
   const { data, error } = await supabase
-    .from('seguimiento_documentos_vw')
+    .from('vw_movimientos_documentos')
     .select('*')
-    .eq('numero_documento', numero);
+    .eq('numero_documento', numero)
+    .order('numero_documento', { ascending: true })
+    .order('fecha_proceso', { ascending: true });
 
   if (error) return res.status(400).json({ error });
   res.json(data);
@@ -42,13 +45,13 @@ router.get('/correlativo/:coti', async (req, res) => {
 // GET por programa
 router.get('/programa/:programa', async (req, res) => {
   const { programa } = req.params;
+
   const { data, error } = await supabase
     .from('vw_movimientos_documentos')
     .select('*')
     .eq('programa', programa)
     .order('numero_documento', { ascending: true })
     .order('fecha_proceso', { ascending: true });
-;
 
   if (error) return res.status(400).json({ error });
   res.json(data);

@@ -1,25 +1,11 @@
 // scr/components/HistorialDocumento.jsx
 
 import React, { useState, useEffect } from "react";
-import {
-  Box,
-  Typography,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
-  Snackbar,
-  Alert,
-} from "@mui/material";
-import {
-  Timeline,
-  TimelineItem,
-  TimelineSeparator,
-  TimelineConnector,
-  TimelineContent,
-  TimelineDot,
-} from "@mui/lab";
+import {Box,Typography,FormControl,InputLabel,Select,MenuItem,Snackbar,Alert} from "@mui/material";
+import {Timeline,TimelineItem,TimelineSeparator,TimelineConnector,TimelineContent,TimelineDot,} from "@mui/lab";
 import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+dayjs.extend(customParseFormat);
 
 const HistorialDocumento = () => {
   const [numeroDoc, setNumeroDoc] = useState("");
@@ -45,9 +31,9 @@ const HistorialDocumento = () => {
 
     // 🔹 Verificar si hay algún atraso en el historial
     const atrasado = data.find(item => {
-      const fechaMovimiento = dayjs(`${item.fecha} ${item.hora}`);
+      const fechaMovimiento = dayjs(`${item.fecha_proceso} ${item.hora_proceso}`,"DD/MM/YYYY HH:mm:ss");
       const dias = dayjs().diff(fechaMovimiento, "day");
-      return dias >= 5;
+      return !item.procesado && dias >= 5;
     });
 
     if (atrasado) {
@@ -71,9 +57,7 @@ const HistorialDocumento = () => {
       <FormControl sx={{ minWidth: 300, mb: 2 }}>
         <InputLabel>Seleccione Documento</InputLabel>
         <Select
-          value={numeroDoc}
-          onChange={handleSelectDoc}
-        >
+          value={numeroDoc} onChange={handleSelectDoc}>
           {listaDocs.map((doc, idx) => (
             <MenuItem key={idx} value={doc}>
               {doc}
@@ -81,14 +65,16 @@ const HistorialDocumento = () => {
           ))}
         </Select>
       </FormControl>
-
       {/* Timeline con alertas */}
       <Timeline position="alternate">
         {historial.map((item, idx) => {
-          const fechaMovimiento = dayjs(`${item.fecha} ${item.hora}`);
+          const fechaMovimiento = dayjs(`${item.fecha_proceso} ${item.hora_proceso}`,"DD/MM/YYYY HH:mm:ss");
           const dias = dayjs().diff(fechaMovimiento, "day");
-          const alerta = dias >= 5;
-
+          const alerta = !item.procesado && dias >= 5;          
+          
+          const fechaMovimiento1 = dayjs(`${item.fecha} ${item.hora}`);
+          const dias1 = dayjs().diff(fechaMovimiento, "day");
+          const alerta1 = dias >= 5;
           return (
             <TimelineItem key={idx}>
               <TimelineSeparator>

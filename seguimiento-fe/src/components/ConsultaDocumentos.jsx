@@ -1,8 +1,10 @@
 // src/components/ConsultaDocumentos.jsx
 
 import React, { useState, useEffect } from "react";
-import {  Box,  TextField,  Button,  Select,  MenuItem,  InputLabel,  FormControl,  Table,  TableHead,  TableRow,  TableCell,  TableBody,} from "@mui/material";
+import { Chip, Box,  TextField,  Button,  Select,  MenuItem,  InputLabel,  FormControl,  Table,  TableHead,  TableRow,  TableCell,  TableBody,} from "@mui/material";
 import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+dayjs.extend(customParseFormat);
 
 const ConsultaDocumentos = () => {
   const [tipoConsulta, setTipoConsulta] = useState("documento"); // default: No. Documento
@@ -45,7 +47,8 @@ const ConsultaDocumentos = () => {
   };
 
   const buscarPorPrograma = async () => {
-    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/programa/${programa}`);
+//    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/programa/${programa}`);
+    const res = await fetch(`http://localhost:3000/seguimiento_consulta/programa/${programa}`);
     const data = await res.json();
     setDocumentos(data);};
 
@@ -116,18 +119,16 @@ const ConsultaDocumentos = () => {
             <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Tipo Entrega</TableCell>
             <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">No. Guía</TableCell>
             <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Courier</TableCell>
-            <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Semáforo</TableCell>
+            <TableCell sx={{ color: "#FFF", fontWeight: 700 }} align="center">Estado</TableCell>
           </TableRow>
         </TableHead>
         <TableBody sx={{"& td":{fontSize:"16px", fontWeight: 600}}}>
           {documentos.map((row, idx) => {
-            const fechaMovimiento = dayjs(`${row.fecha} ${row.horagt}`);
+            const fechaMovimiento = dayjs(`${row.fecha_proceso} ${row.hora_proceso}`,"DD/MM/YYYY HH:mm:ss");
             const dias = dayjs().diff(fechaMovimiento, "day");
-
-            let color = "green";
-            if (dias >= 3 && dias <= 4) color = "gold";
-            if (dias >= 5) color = "red";
-
+            let chipColor = "success";
+            let label = "Procesado";
+            if (!row.procesado) {label = `Pendiente (${dias} día${dias !== 1 ? "s" : ""})`;if (dias >= 3 && dias <= 4) {chipColor = "warning";} else if (dias >= 5) {chipColor = "error";}}
             return (
               <TableRow key={idx}>
                 <TableCell>{row.nombre_proceso}</TableCell>
@@ -139,7 +140,7 @@ const ConsultaDocumentos = () => {
                 <TableCell>{row.tipo_entrega}</TableCell>
                 <TableCell>{row.no_guia ? (<a href={`${row.url_tracking}${row.no_guia}`} target="_blank" rel="noopener noreferrer">{row.no_guia}</a>) : ("-")}</TableCell>
                 <TableCell>{row.empresa_courier}</TableCell>
-                <TableCell><Box sx={{ width: 20, height: 20, borderRadius: "50%", backgroundColor: color, margin: "auto",}}/></TableCell>
+                <TableCell align="center"><Chip size="small" color={chipColor} label={label}/></TableCell>
               </TableRow>
             );
           })}
