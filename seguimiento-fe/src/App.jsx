@@ -8,6 +8,7 @@ import Login from "./components/Login";
 import MenuPrincipal from "./components/MenuPrincipal";
 //import MenuLateral from "./components/MenuLateral";
 import Dashboard from "./components/Dashboard";
+import DashboardDoctos from "./components/DashboardDoctos";
 import ProcesosTable from "./components/ProcesosTable";
 import CoordinacionesTable from "./components/CoordinacionesTable";
 import UsuariosTable from "./components/UsuariosTable";
@@ -138,6 +139,7 @@ function App() {
         {vista === "consultaDocumentos" && <ConsultaDocumentos />}
         {vista === "historialDocumento" && <HistorialDocumento />}
         {vista === "recepcionDCO" && <RecepcionDCO />}
+        {vista === "dashboardDoctos" && <DashboardDoctos />}
       </div>
     </div>
   );

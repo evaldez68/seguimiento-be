@@ -46,9 +46,10 @@ function MenuPrincipal({ setVista, usuario }) {
       </div>
 
       {/* Sección Dashboard */}
-      <h3>Dashboard</h3>
+      <h3>Dashboards</h3>
       <div className="menu-grid">
-        <div className="menu-card" onClick={() => setVista("dashboard")}>Dashboard</div>
+        <div className="menu-card" onClick={() => setVista("dashboardDoctos")}>Documentos</div>
+        <div className="menu-card" onClick={() => setVista("dashboard")}>Expedientes</div>
       </div>
     </div>
   );
