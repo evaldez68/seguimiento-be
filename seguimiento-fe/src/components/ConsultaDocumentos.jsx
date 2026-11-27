@@ -47,8 +47,7 @@ const ConsultaDocumentos = () => {
   };
 
   const buscarPorPrograma = async () => {
-//    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/programa/${programa}`);
-    const res = await fetch(`http://localhost:3000/seguimiento_consulta/programa/${programa}`);
+    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/programa/${programa}`);
     const data = await res.json();
     setDocumentos(data);};
 
