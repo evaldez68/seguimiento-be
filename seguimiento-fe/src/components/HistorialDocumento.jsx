@@ -6,6 +6,7 @@ import {Timeline,TimelineItem,TimelineSeparator,TimelineConnector,TimelineConten
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(customParseFormat);
+import { useParams } from "react-router-dom";
 
 const HistorialDocumento = () => {
   const [numeroDoc, setNumeroDoc] = useState("");

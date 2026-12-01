@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import "./App.css";
+import { Routes, Route } from 'react-router-dom';
 
 import logoMinisterio from "./assets/LogoMiDes.png";
 import Login from "./components/Login";
@@ -34,7 +35,7 @@ function App() {
   const [usuario, setUsuario] = useState(
     JSON.parse(localStorage.getItem("usuario")) || null
   );
-
+  
   // ✅ Recuperar vista al iniciar
   useEffect(() => {
     const vistaGuardada = localStorage.getItem("vista");
@@ -47,6 +48,8 @@ function App() {
   useEffect(() => {
     localStorage.setItem("vista", vista);
   }, [vista]);
+  
+  <Route path="/historial-documento/:numero" element={<HistorialDocumento />} />
 
   // ✅ Guardar usuario en localStorage cuando se loguea
   const handleLoginExitoso = (data) => {
@@ -137,7 +140,7 @@ function App() {
         {vista === "recepcionExpediente" && <RecepcionExpediente />}        
         {vista === "expedientesConsulta" && <ExpedientesConsulta />}
         {vista === "consultaDocumentos" && <ConsultaDocumentos />}
-        {vista === "historialDocumento" && <HistorialDocumento />}
+        {vista === "historialDocumento" && (<HistorialDocumento />)}        
         {vista === "recepcionDCO" && <RecepcionDCO />}
         {vista === "dashboardDoctos" && <DashboardDoctos />}
       </div>

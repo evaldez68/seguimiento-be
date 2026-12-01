@@ -71,7 +71,7 @@ function DashboardDoctos() {
         <Typography variant="h3" fontWeight="bold" color="primary">
           DASHBOARD DE SEGUIMIENTO DE DOCUMENTOS
         </Typography>
-        <Grid container spacing={2} sx={{ mt: 1 }}>
+        <Grid container style={{ justifyContent: 'center' }} spacing={2} sx={{ mt: 1 }}>
           <Grid xs={12} md={3}>
             <Card sx={{background: "linear-gradient(135deg,#1976d2,#42a5f5)",color: "white"}}>
               <CardContent>
@@ -159,7 +159,7 @@ function DashboardDoctos() {
           </Paper>
         </Grid>
       </Grid>
-      <Grid container justifyContent="center" spacing={2} sx={{ mb: 2 }}>
+      <Grid container style={{ justifyContent: 'center' }} spacing={2} sx={{ mb: 2 }}>
         <Grid xs={12} md={8}>
           <Paper elevation={3} sx={{ p: 2, width: "1125px", mx: "auto" }}>
             <Typography variant="h6" fontWeight="bold" color="primary" sx={{ mb: 2 }}>
