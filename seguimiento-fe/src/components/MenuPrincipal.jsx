@@ -24,6 +24,7 @@ function MenuPrincipal({ setVista, usuario }) {
 
       {/* Sección Seguimiento Documentos */}
       <h3>Seguimiento Documentos</h3>
+      {["Administrador", "Documentos"].includes(usuario?.rol) && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("envios")}>Ingreso de Envíos</div>
         <div className="menu-card" onClick={() => setVista("recepcionDCO")}>Recepción DCO</div>
@@ -31,19 +32,24 @@ function MenuPrincipal({ setVista, usuario }) {
         <div className="menu-card" onClick={() => setVista("consultaDocumentos")}>Consulta de Documentos</div>
         <div className="menu-card" onClick={() => setVista("historialDocumento")}>Historial de Documento</div>
       </div>
+      )}
 
       {/* Sección Seguimiento Expedientes */}
       <h3>Seguimiento Expedientes</h3>
+      {["Administrador", "Expedientes"].includes(usuario?.rol) && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("cargaExpedientes")}>Carga de Expedientes</div>
         <div className="menu-card" onClick={() => setVista("expedientesCoordinacion")}>Expedientes Coordinación</div>
         <div className="menu-card" onClick={() => setVista("actualizarExpedientes")}>Actualizar Expedientes</div>
       </div>
+      )}
+      {["Administrador", "Expedientes"].includes(usuario?.rol) && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("trasladoExpediente")}>Traslado de Expedientes</div>
         <div className="menu-card" onClick={() => setVista("recepcionExpediente")}>Recepción de Expedientes</div>
         <div className="menu-card" onClick={() => setVista("expedientesConsulta")}>Consulta de Expedientes</div>
       </div>
+      )}
 
       {/* Sección Dashboard */}
       <h3>Dashboards</h3>
