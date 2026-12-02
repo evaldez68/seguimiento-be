@@ -23,7 +23,8 @@ function MenuPrincipal({ setVista, usuario }) {
       </div>
 
       {/* Sección Seguimiento Documentos */}
-      <h3>Seguimiento Documentos</h3>
+      {["Administrador", "Documentos"].includes(usuario?.rol) && (
+      <h3>Seguimiento Documentos</h3> )}
       {["Administrador", "Documentos"].includes(usuario?.rol) && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("envios")}>Ingreso de Envíos</div>
@@ -35,7 +36,8 @@ function MenuPrincipal({ setVista, usuario }) {
       )}
 
       {/* Sección Seguimiento Expedientes */}
-      <h3>Seguimiento Expedientes</h3>
+      {["Administrador", "Expedientes"].includes(usuario?.rol) && (
+      <h3>Seguimiento Expedientes</h3> )}
       {["Administrador", "Expedientes"].includes(usuario?.rol) && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("cargaExpedientes")}>Carga de Expedientes</div>
