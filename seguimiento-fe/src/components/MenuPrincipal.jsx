@@ -1,9 +1,9 @@
 // src/components/MenuPrincipal.jsx
 import React from "react";
 import "./MenuPrincipal.css"; // 👈 archivo CSS para estilos
-console.log(usuario?.rol);
 
 function MenuPrincipal({ setVista, usuario }) {
+  console.log(usuario?.rol);
   return (
     <div className="contenedor-principal">
       <h2 className="titulo-menu">Menú Principal</h2>
