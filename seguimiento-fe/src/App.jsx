@@ -85,15 +85,13 @@ function App() {
           />
 
           <div style={{ textAlign: "center", flex: 1 }}>
-            <h1
-              style={{
-                fontSize: "2.5rem",
-                color: "#4997D0",
-                margin: 0,
-              }}
-            >
+            <h1 style={{fontSize: "2.5rem",color: "#4997D0",margin: 0,}}>
               Sistema de Seguimiento
             </h1>
+
+            <h3 style={{fontSize: "1.5rem",color: "#4997D0",marginTop: "20px"}}>
+              Usuario: {usuario?.nombre} | Rol: {usuario?.rol}
+            </h3> 
           </div>
 
           <button onClick={handleLogout} className="boton-volver">
