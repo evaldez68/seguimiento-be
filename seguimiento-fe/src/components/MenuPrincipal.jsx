@@ -1,6 +1,7 @@
 // src/components/MenuPrincipal.jsx
 import React from "react";
 import "./MenuPrincipal.css"; // 👈 archivo CSS para estilos
+console.log(usuario?.rol);
 
 function MenuPrincipal({ setVista, usuario }) {
   return (
@@ -23,9 +24,9 @@ function MenuPrincipal({ setVista, usuario }) {
       </div>
 
       {/* Sección Seguimiento Documentos */}
-      {["Administrador", "Documentos"].includes(usuario?.rol) && (
+      {usuario?.rol === "Administrador" || usuario?.rol === "Documentos" && (
       <h3>Seguimiento Documentos</h3> )}
-      {["Administrador", "Documentos"].includes(usuario?.rol) && (
+      {usuario?.rol === "Administrador" || usuario?.rol === "Documentos" && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("envios")}>Ingreso de Envíos</div>
         <div className="menu-card" onClick={() => setVista("recepcionDCO")}>Recepción DCO</div>
@@ -36,9 +37,9 @@ function MenuPrincipal({ setVista, usuario }) {
       )}
 
       {/* Sección Seguimiento Expedientes */}
-      {["Administrador", "Expedientes"].includes(usuario?.rol) && (
+      {usuario?.rol === "Administrador" || usuario?.rol === "Expedientes" && (
       <h3>Seguimiento Expedientes</h3> )}
-      {["Administrador", "Expedientes"].includes(usuario?.rol) && (
+      {usuario?.rol === "Administrador" || usuario?.rol === "Expedientes" && (
       <div className="menu-grid">
         <div className="menu-card" onClick={() => setVista("cargaExpedientes")}>Carga de Expedientes</div>
         <div className="menu-card" onClick={() => setVista("expedientesCoordinacion")}>Expedientes Coordinación</div>
