@@ -165,7 +165,6 @@ const ConsultaDocumentos = () => {
             let chipColor = "success";
             let label = "Procesado";
             if (!row.procesado) {label = `Pendiente (${dias} día${dias !== 1 ? "s" : ""})`;if (dias >= 3 && dias <= 4) {chipColor = "warning";} else if (dias >= 5) {chipColor = "error";}}
-            console.log(row.url_tracking, row.no_guia);
             return (
               <TableRow key={idx}>
                 <TableCell>{row.nombre_proceso}</TableCell>
