@@ -12,7 +12,8 @@ const ConsultaDocumentos = () => {
   const [correlativo, setCorrelativo] = useState("");
   const [documentos, setDocumentos] = useState([]);
   const [programa, setPrograma] = useState("");
-  const [coordinaciones, setCoordinaciones] = useState("");
+  const [coordinacion, setCoordinacion] = useState("");
+  const [coordinaciones, setCoordinaciones] = useState([]);
   const [listaDocs, setListaDocs] = useState([]);
   const [programas, setProgramas] = useState([]);
 
@@ -51,7 +52,7 @@ const ConsultaDocumentos = () => {
   };
 
   const buscarPorCoordinacion = async () => {
-    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/coordinacion/${coordinaciones}`);
+    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/coordinacion/${coordinacion}`);
     const data = await res.json();
     setDocumentos(data);
   };
@@ -91,7 +92,7 @@ const ConsultaDocumentos = () => {
             setListaDocs([]);
             setNumeroDoc("");
             setCorrelativo("");
-            setCoordinaciones([]);
+            setCoordinacion("");
             setPrograma("");}}>
           <MenuItem value="programa">Programa</MenuItem>
           <MenuItem value="documento">No. Documento</MenuItem>
