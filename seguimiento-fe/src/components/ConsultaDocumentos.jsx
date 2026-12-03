@@ -36,7 +36,7 @@ const ConsultaDocumentos = () => {
     try {
       const res = await fetch("https://seguimiento-be-production-7e17.up.railway.app/coordinaciones");
       const data = await res.json();
-      setCoordinaciones(data);
+      setCoordinacion(data);
     } catch (err) {
       console.error("Error al cargar coordinaciones:", err);
     }
