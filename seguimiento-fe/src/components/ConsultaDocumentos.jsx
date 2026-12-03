@@ -12,6 +12,7 @@ const ConsultaDocumentos = () => {
   const [correlativo, setCorrelativo] = useState("");
   const [documentos, setDocumentos] = useState([]);
   const [programa, setPrograma] = useState("");
+  const [coordinacion, setCoordinacion] = useState("");
   const [listaDocs, setListaDocs] = useState([]);
   const [programas, setProgramas] = useState([]);
 
@@ -29,9 +30,28 @@ const ConsultaDocumentos = () => {
   cargarProgramas();
   }, []);
 
+  // Cargar programas
+  useEffect(() => {
+  const cargarCoordinaciones = async () => {
+    try {
+      const res = await fetch("https://seguimiento-be-production-7e17.up.railway.app/coordinaciones");
+      const data = await res.json();
+      setCoordinaciones(data);
+    } catch (err) {
+      console.error("Error al cargar coordinaciones:", err);
+    }
+  };
+  cargarCoordinaciones();
+  }, []);
 
   const buscarPorDocumento = async (num) => {
     const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/documento/${num}`);
+    const data = await res.json();
+    setDocumentos(data);
+  };
+
+  const buscarPorCoordinacion = async () => {
+    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/coordinacion/${coordinacion}`);
     const data = await res.json();
     setDocumentos(data);
   };
@@ -71,29 +91,45 @@ const ConsultaDocumentos = () => {
             setListaDocs([]);
             setNumeroDoc("");
             setCorrelativo("");
+            setCoordinacion("");
             setPrograma("");}}>
           <MenuItem value="programa">Programa</MenuItem>
           <MenuItem value="documento">No. Documento</MenuItem>
+          <MenuItem value="coordinacion">Coordinación</MenuItem>
             </Select>
               </FormControl>
                 {tipoConsulta === "programa" && (
                 <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
                 <FormControl sx={{ minWidth: 300 }}>
-                <InputLabel>Programa</InputLabel>
-                <Select value={programa} label="Programa" onChange={(e) => setPrograma(e.target.value)}>
-                 <MenuItem value=""><em>-- Seleccione Programa --</em></MenuItem>
-                 {programas.map((p) => (<MenuItem key={p.nombre_programa} value={p.nombre_programa}> {p.nombre_programa}</MenuItem>))}
-                </Select>
-              </FormControl>
+                  <InputLabel>Programa</InputLabel>
+                  <Select value={programa} label="Programa" onChange={(e) => setPrograma(e.target.value)}>
+                    <MenuItem value=""><em>-- Seleccione Programa --</em></MenuItem>
+                     {programas.map((p) => (<MenuItem key={p.nombre_programa} value={p.nombre_programa}> {p.nombre_programa}</MenuItem>))}
+                  </Select>
+                </FormControl>
                   <Button variant="contained" onClick={buscarPorPrograma}>Buscar</Button>
                 </Box>)}
+
+                {tipoConsulta === "coordinacion" && (
+                <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+                <FormControl sx={{ minWidth: 300 }}>
+                  <InputLabel>Coordinación</InputLabel>
+                  <Select value={coordinacion} label="Coordinación" onChange={(e) => setCoordinacion(e.target.value)}>
+                    <MenuItem value=""><em>-- Seleccione Coordinación --</em></MenuItem>
+                     {coordinaciones.map((c) => (<MenuItem key={c.departamento} value={c.departamento}> {c.departamento}</MenuItem>))}
+                  </Select>
+                </FormControl>
+                  <Button variant="contained" onClick={buscarPorCoordinacion}>Buscar</Button>
+                </Box>)}
+
                 {tipoConsulta === "documento" && (
                   <TextField label="Número Documento" value={numeroDoc} onChange={handleNumeroDocChange} x={{ mb: 2, width: "300px" }}/>)}
+                
                 {tipoConsulta === "correlativo" && (
                 <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
-                <TextField label="Correlativo" value={correlativo} onChange={(e) => setCorrelativo(e.target.value)}/>
+                  <TextField label="Correlativo" value={correlativo} onChange={(e) => setCorrelativo(e.target.value)}/>
                 <Button variant="contained" onClick={buscarPorCorrelativo}>Buscar</Button>
-                 {listaDocs.length > 0 && (
+                {listaDocs.length > 0 && (
                 <FormControl sx={{ minWidth: 200 }}>
                   <InputLabel>Documentos</InputLabel>
                     <Select value={numeroDoc} onChange={(e) => {setNumeroDoc(e.target.value); buscarPorDocumento(e.target.value);}}>
