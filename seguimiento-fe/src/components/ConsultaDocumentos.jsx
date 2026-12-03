@@ -12,7 +12,7 @@ const ConsultaDocumentos = () => {
   const [correlativo, setCorrelativo] = useState("");
   const [documentos, setDocumentos] = useState([]);
   const [programa, setPrograma] = useState("");
-  const [coordinacion, setCoordinacion] = useState("");
+  const [coordinaciones, setCoordinaciones] = useState("");
   const [listaDocs, setListaDocs] = useState([]);
   const [programas, setProgramas] = useState([]);
 
@@ -36,7 +36,7 @@ const ConsultaDocumentos = () => {
     try {
       const res = await fetch("https://seguimiento-be-production-7e17.up.railway.app/coordinaciones");
       const data = await res.json();
-      setCoordinacion(data);
+      setCoordinaciones(data);
     } catch (err) {
       console.error("Error al cargar coordinaciones:", err);
     }
@@ -91,7 +91,7 @@ const ConsultaDocumentos = () => {
             setListaDocs([]);
             setNumeroDoc("");
             setCorrelativo("");
-            setCoordinacion("");
+            setCoordinaciones([]);
             setPrograma("");}}>
           <MenuItem value="programa">Programa</MenuItem>
           <MenuItem value="documento">No. Documento</MenuItem>
