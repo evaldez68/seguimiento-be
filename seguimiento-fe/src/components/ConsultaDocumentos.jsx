@@ -51,7 +51,7 @@ const ConsultaDocumentos = () => {
   };
 
   const buscarPorCoordinacion = async () => {
-    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/coordinacion/${coordinacion}`);
+    const res = await fetch(`https://seguimiento-be-production-7e17.up.railway.app/seguimiento_consulta/coordinacion/${coordinaciones}`);
     const data = await res.json();
     setDocumentos(data);
   };
